@@ -457,7 +457,7 @@ function _palier_header_ubicacion(cod_ubicacion){
      * Modifica el header de la ubicacion especialmente para el simulador
      */
     document.body.setAttribute('data-ubicacion', cod_ubicacion);
-    fetch("/ubicaciones.json").then(
+    fetch("./ubicaciones.json").then(
     	response => response.json()
     ).then( data => {
         data.forEach((ubicacion) => {

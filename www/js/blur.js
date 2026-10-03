@@ -2,41 +2,8 @@
 const style = document.createElement('style');
 style.textContent = `
     #logo_eleccion, #logo_votar { display: none !important; }
-    .opcion-difuminada { 
-        opacity: 0.15 !important; 
-        filter: blur(2px) !important; 
-        /* pointer-events: none !important; */
-    }
 `;
 document.head.appendChild(style);
-
-// 2. Difuminar todo excepto Lista 1 y Opcion 5
-const observer = new MutationObserver(() => {
-    document.querySelectorAll('.candidato, .boton-lista').forEach(el => {
-        if (el.dataset.procesado) return;
-        el.dataset.procesado = "true";
-        
-        const texto = el.innerText.toUpperCase();
-        let mantenerVisible = false;
-        
-        // Usamos regex para asegurar que sea exactamente "LISTA 1" y no "LISTA 10", contemplando saltos de linea
-        if (/\bLISTA\s+1\b/.test(texto) && !/\bLISTA\s+10\b/.test(texto) && !/\bLISTA\s+1[1-9]\b/.test(texto) && !/\bLISTA\s+21\b/.test(texto) && !/\bLISTA\s+300\b/.test(texto)) {
-            mantenerVisible = true;
-        }
-        if (/\bOPCI[OÓ]N\s+5\b/.test(texto)) {
-            mantenerVisible = true;
-        }
-        
-        if (!mantenerVisible) {
-            el.classList.add('opcion-difuminada');
-        }
-    });
-});
-
-// Observar todo el body por si cambian de pantalla
-window.addEventListener('load', () => {
-    observer.observe(document.body, { childList: true, subtree: true });
-});
 
 // 3. Mostrar splash2.png al hacer clic en Imprimir Seleccion
 document.addEventListener('click', (e) => {
